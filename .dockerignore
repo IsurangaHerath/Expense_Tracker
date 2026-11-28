@@ -1,0 +1,11 @@
+**/node_modules
+.git
+.env
+**/.env
+frontend/dist
+backend/*.db
+backend/*.db-*
+backend/.active.port
+**/*.log
+.kilo
+netlify.toml
