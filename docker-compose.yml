@@ -1,0 +1,21 @@
+services:
+  expense-tracker:
+    build: .
+    image: expense-tracker:latest
+    container_name: expense-tracker
+    ports:
+      - "${WEB_PORT:-18080}:80"     # UI + /api/v1 via nginx
+      - "${API_PORT:-18400}:4000"   # backend API direct
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-7d}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      DATABASE_URL: postgres://expense:${DB_PASSWORD}@127.0.0.1:5432/expense_tracker
+    volumes:
+      - expense_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  expense_pgdata:
